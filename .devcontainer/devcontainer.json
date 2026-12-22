@@ -1,0 +1,50 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/docker-existing-dockerfile
+{
+	"name": "boot dev book asteroids",
+	"build": {
+		"dockerfile": "DOCKERFILE"
+	},
+	"features": {
+		// installs x.org based Fluxbox WM in the container
+		// https://github.com/devcontainers/features/tree/main/src/desktop-lite
+		"ghcr.io/devcontainers/features/desktop-lite:1": {},
+		"ghcr.io/thediveo/devcontainer-features/lazygit": {}
+	},
+	"containerEnv": {
+		"SHELL": "/bin/bash"
+	},
+	// process specific env vars, not container wide! These are only needed for pygame, not other procs on the container
+	"remoteEnv": {
+		// create a display server in the container that is available in the browser at localhost:6080
+		"XDG_RUNTIME_DIR": "/tmp/runtime-root",
+		"SDL_VIDEODRIVER": "x11",
+		"DISPLAY": ":1",
+		// suppresses ALSA lib pygame errors
+		"SDL_AUDIODRIVER": "dummy"
+	},
+	"customizations": {
+		"vscode": {
+			"settings": {
+				"python.defaultInterpreterPath": "/workspaces/boot-dev-asteroids/.venv/bin/python3"
+			},
+			"extensions": [
+				"ms-python.vscode-python-envs",
+				"ms-python.autopep8",
+				"ms-python.vscode-pylance",
+				"ms-python.python",
+				"ms-python.debugpy"
+			]
+		}
+	},
+	// Use 'forwardPorts' to make a list of ports inside the container available locally.
+	"forwardPorts": [
+		6080
+	],
+	// Uncomment the next line to run commands after the container is created.
+	"postCreateCommand": "uv run main.py"
+	// Configure tool-specific properties.
+	// "customizations": {},
+	// Uncomment to connect as an existing user other than the container default. More info: https://aka.ms/dev-containers-non-root.
+	// "remoteUser": "devcontainer"
+}
