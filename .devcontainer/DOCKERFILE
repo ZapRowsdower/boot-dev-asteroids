@@ -1,5 +1,5 @@
 # Use the official Ubuntu base image
-FROM ubuntu:latest AS bootdev
+FROM ubuntu:latest AS bootdev-asteroids
 
 # Prevent interactive prompts during installation
 ENV DEBIAN_FRONTEND=noninteractive
@@ -8,16 +8,9 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y curl unzip sudo libsdl2-dev git\
     && rm -rf /var/lib/apt/lists/*
 
-# (Optional) Create a non-root user
-# RUN useradd -m myuser
-# USER myuser
-
-# # Set the working directory to the user's home folder
-# WORKDIR /home/myuser
 WORKDIR /root
 
-
-# Install boot.dev CLI
+# Install boot.dev CLI which requires golang
 RUN set -euxo pipefail; \
     curl -fsSL https://webi.sh/golang | sh; \
     . ./.config/envman/PATH.env && go install github.com/bootdotdev/bootdev@latest
@@ -27,4 +20,3 @@ RUN curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # Set the default command to run when the container starts
 CMD ["bash"]
-
