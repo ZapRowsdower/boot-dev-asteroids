@@ -1,19 +1,21 @@
 # Asteroids
 
-Asteroids is my first [Boot.dev](https://www.boot.dev) project!
+## Run
 
-## My Notes
+Open project in devcontainer.
 
-### Build bootdev container
+In project root run `uv run main.py` to launch game.
 
-`podman build -t boot-dev-book-asteroids .`
+On host machine, open `http://localhost:6080`.
 
-### To validate an exercise:
+Game controls:
+W - Forward
+S - Backward
+A - Rotate left
+D - Rotate right
+Space - Shoot
 
-`podman run -it --volume "$(pwd):/home/myuser/boot-dev-book-asteroids" boot-dev-book-asteroids`
-
-Login to boot dev inside container
-`bootdev login`
+Login to boot dev inside container for exercise submissions `bootdev login`
 
 ## TODOs
 
